@@ -1,0 +1,1040 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>英語リスニング 母音トレーニング | ヘンミ企画</title>
+<style>
+  :root{
+    --bg:#f6f8f7; --card:#ffffff; --ink:#1c2522; --sub:#5b6b66;
+    --line:#e2e8e5; --accent:#1f8a5b; --accent-d:#15663f; --accent-soft:#e7f4ee;
+    --warn:#b06a00; --warn-soft:#fff3df; --ok:#1f8a5b; --bad:#c0392b;
+    --chip:#eef2f0; --shadow:0 1px 3px rgba(0,0,0,.06),0 6px 18px rgba(0,0,0,.05);
+    --r:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#111614; --card:#1a211e; --ink:#eef2f0; --sub:#a7b5af;
+      --line:#2a332f; --accent:#37b87c; --accent-d:#2a9665; --accent-soft:#1d2f27;
+      --warn:#e2a23c; --warn-soft:#2c2516; --chip:#222b27;
+      --shadow:0 1px 3px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,system-ui,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.6;
+    -webkit-text-size-adjust:100%; padding-bottom:84px;
+  }
+  header{
+    position:sticky; top:0; z-index:30; background:var(--card);
+    border-bottom:1px solid var(--line); padding:10px 14px;
+    padding-top:calc(10px + env(safe-area-inset-top));
+  }
+  .title{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px}
+  .title small{font-weight:500;color:var(--sub);font-size:11px}
+  .ctrls{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--bg)}
+  .seg button{border:0;background:transparent;color:var(--sub);padding:7px 12px;font-size:12px;min-height:36px;cursor:pointer}
+  .seg button.on{background:var(--accent);color:#fff;font-weight:700}
+  .lbl{font-size:11px;color:var(--sub);margin-right:2px}
+  .toggle{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:6px 10px;background:var(--bg);min-height:36px;cursor:pointer}
+  .toggle input{accent-color:var(--accent);width:16px;height:16px}
+
+  #unlock{display:none;margin:0;background:var(--warn-soft);color:var(--warn);border-bottom:1px solid var(--line);padding:10px 14px;font-size:13px;align-items:center;gap:10px;justify-content:space-between}
+  #unlock.show{display:flex}
+  #unlock button{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:8px 14px;font-weight:700;min-height:40px;cursor:pointer}
+  #voicewarn{display:none;background:var(--warn-soft);color:var(--warn);padding:8px 14px;font-size:12px;border-bottom:1px solid var(--line)}
+  #voicewarn.show{display:block}
+
+  main{max-width:760px;margin:0 auto;padding:14px}
+  .view[hidden]{display:none}
+
+  .grouphdr{font-size:12px;font-weight:700;color:var(--accent-d);margin:18px 0 8px;letter-spacing:.04em}
+  .chiprow{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+  .chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:7px 11px;font-size:12px;min-height:36px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+  .chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .chip .ipa{font-family:"Times New Roman",Georgia,serif;opacity:.9}
+  .hint{color:var(--sub);font-size:12px;margin:6px 0 14px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:14px;margin-bottom:12px}
+  .card .top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .word{font-size:24px;font-weight:800;letter-spacing:.01em}
+  .ipa{font-family:"Times New Roman",Georgia,serif;color:var(--sub);font-size:15px}
+  .tags{display:flex;gap:6px;flex-wrap:wrap}
+  .tag{font-size:11px;border-radius:999px;padding:3px 9px;background:var(--accent-soft);color:var(--accent-d);white-space:nowrap}
+  .tag.topic{background:var(--chip);color:var(--sub)}
+  .kana{font-size:13px;color:var(--sub)}
+  .mean{font-weight:600;margin:4px 0 2px}
+  .ex{margin-top:8px}
+  .ex .en{font-size:15px}
+  .ex .ja{color:var(--sub);font-size:13px}
+  .btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .btns button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:9px 11px;font-size:13px;min-height:42px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+  .btns button.primary{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
+  .btns button:active{transform:translateY(1px)}
+  .btns button[disabled]{opacity:.45;cursor:default}
+  .heard{font-size:11px;color:var(--sub);margin-top:8px}
+
+  /* quiz */
+  .qsetup .seg{flex-wrap:wrap}
+  .modegrid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
+  .modebtn{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:14px;cursor:pointer;box-shadow:var(--shadow)}
+  .modebtn b{display:block;font-size:15px;margin-bottom:2px}
+  .modebtn span{font-size:12px;color:var(--sub)}
+  .qbar{display:flex;justify-content:space-between;align-items:center;color:var(--sub);font-size:13px;margin-bottom:10px}
+  .qprompt{text-align:center;padding:8px 0 4px}
+  .qprompt .big{font-size:34px;font-weight:800}
+  .qprompt .small{color:var(--sub);font-size:13px}
+  .playrow{display:flex;gap:8px;justify-content:center;margin:14px 0}
+  .playrow button{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:12px;padding:12px 16px;font-size:15px;font-weight:700;min-height:50px;cursor:pointer}
+  .playrow button.ghost{background:var(--bg);color:var(--accent-d)}
+  .opts{display:grid;grid-template-columns:1fr;gap:8px}
+  .opts.two{grid-template-columns:1fr 1fr}
+  .opt{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:14px;font-size:16px;text-align:center;cursor:pointer;min-height:54px;box-shadow:var(--shadow)}
+  .opt.correct{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .opt.wrong{background:var(--warn-soft);border-color:var(--bad);color:var(--bad)}
+  .opt[disabled]{cursor:default}
+  .clozeline{font-size:18px;text-align:center;margin:6px 0 2px}
+  .feedback{text-align:center;margin-top:12px;font-weight:700}
+  .feedback small{display:block;font-weight:400;color:var(--sub);margin-top:4px}
+  .next{display:block;margin:14px auto 0;border:0;background:var(--accent);color:#fff;border-radius:12px;padding:13px 22px;font-size:16px;font-weight:700;min-height:50px;cursor:pointer}
+  .result{text-align:center;padding:18px 0}
+  .result .score{font-size:46px;font-weight:800;color:var(--accent)}
+
+  /* progress */
+  .stat{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+  .stat b{font-size:18px}
+  .barrow{margin:8px 0}
+  .barrow .l{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);margin-bottom:3px}
+  .bar{height:10px;background:var(--chip);border-radius:999px;overflow:hidden}
+  .bar > i{display:block;height:100%;background:var(--accent);border-radius:999px}
+  .danger{color:var(--bad)}
+  .linkbtn{background:none;border:1px solid var(--line);color:var(--sub);border-radius:10px;padding:10px 14px;font-size:13px;min-height:42px;cursor:pointer;margin-top:14px}
+  details{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:6px 14px;margin-top:14px}
+  details summary{cursor:pointer;font-weight:700;padding:8px 0}
+  details p,details li{font-size:13px;color:var(--sub)}
+
+  /* tabbar */
+  nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+  nav.tabs button{flex:1;border:0;background:transparent;color:var(--sub);padding:8px 0 10px;font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px}
+  nav.tabs button .ic{font-size:20px;line-height:1}
+  nav.tabs button.on{color:var(--accent);font-weight:700}
+  .empty{color:var(--sub);text-align:center;padding:30px 10px}
+
+  /* 自動再生 */
+  .autobar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:10px 12px;margin-bottom:14px}
+  .autobar #autoBtn{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:10px;padding:10px 14px;font-size:14px;font-weight:700;min-height:44px;cursor:pointer}
+  .autobar #autoBtn.on{background:var(--bad);border-color:var(--bad)}
+  .autostatus{flex-basis:100%;min-height:16px;font-size:12px;color:var(--accent-d);font-weight:600}
+  .card.playing{outline:2px solid var(--accent);outline-offset:1px;box-shadow:0 0 0 4px var(--accent-soft),var(--shadow)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="title">🎧 英語リスニング 母音トレーニング <small>ヘンミ企画 / A2</small></div>
+  <div class="ctrls">
+    <span class="lbl">声</span>
+    <span class="seg" id="accentSeg">
+      <button data-accent="US" class="on">US</button>
+      <button data-accent="UK">UK</button>
+    </span>
+    <span class="lbl">速さ</span>
+    <span class="seg" id="rateSeg">
+      <button data-rate="slow">🐢ゆっくり</button>
+      <button data-rate="normal" class="on">通常</button>
+    </span>
+    <span class="lbl">繰返し</span>
+    <span class="seg" id="repeatSeg">
+      <button data-repeat="1">1</button>
+      <button data-repeat="3" class="on">3</button>
+      <button data-repeat="5">5</button>
+    </span>
+    <label class="toggle"><input type="checkbox" id="kanaToggle"> カナ表示</label>
+  </div>
+</header>
+
+<div id="unlock">
+  <span>🔊 iPhone/Safari では最初に音声を有効にしてください。</span>
+  <button id="unlockBtn">音声を有効化</button>
+</div>
+<div id="voicewarn"></div>
+
+<!-- ===== 学ぶ ===== -->
+<main id="view-learn" class="view">
+  <div class="chiprow" id="topicChips"></div>
+  <div class="hint" id="learnHint"></div>
+  <div class="autobar">
+    <button id="autoBtn">▶▶▶ 自動再生（例文×6）</button>
+    <span class="lbl">間隔</span>
+    <span class="seg" id="intervalSeg">
+      <button data-interval="short">短い</button>
+      <button data-interval="same" class="on">同じ</button>
+      <button data-interval="long">長い</button>
+    </span>
+    <span class="autostatus" id="autoStatus"></span>
+  </div>
+  <div id="learnList"></div>
+</main>
+
+<!-- ===== クイズ ===== -->
+<main id="view-quiz" class="view" hidden>
+  <div id="quizSetup" class="qsetup">
+    <div class="grouphdr">リスニング・クイズ（10問）</div>
+    <div class="hint">音声を聞いて答えます。出題範囲を選び、モードを選んでください。</div>
+    <div class="chiprow" id="quizTopicChips"></div>
+    <div class="modegrid">
+      <button class="modebtn" data-mode="meaning"><b>① 音声 → 意味</b><span>単語を聞いて、日本語の意味を4つから選ぶ</span></button>
+      <button class="modebtn" data-mode="word"><b>② 音声 → 単語（つづり）</b><span>単語を聞いて、英語のつづりを4つから選ぶ</span></button>
+      <button class="modebtn" data-mode="pair"><b>③ 母音の聞き分け（ship / sheep）</b><span>似た母音のどちらを言ったか2つから選ぶ・母音特化の核心</span></button>
+      <button class="modebtn" data-mode="cloze"><b>④ 例文ディクテーション</b><span>例文を聞いて、抜けている単語を4つから選ぶ</span></button>
+    </div>
+  </div>
+  <div id="quizPlay" hidden></div>
+  <div id="quizResult" hidden></div>
+</main>
+
+<!-- ===== 進捗 ===== -->
+<main id="view-progress" class="view" hidden>
+  <div id="progressBody"></div>
+</main>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="learn" class="on"><span class="ic">📚</span>学ぶ</button>
+  <button data-tab="quiz"><span class="ic">🎯</span>クイズ</button>
+  <button data-tab="progress"><span class="ic">📈</span>進捗</button>
+</nav>
+
+<script>
+(function(){
+"use strict";
+
+/* =========================================================
+   App.Data  ―― 母音マスタ / トピック / 単語 / ミニマルペア
+   単語スキーマ: { id, word, ipa, vowel, topic, meaning, ex_en, ex_ja, kana }
+   topic: business | ai | trail | ec
+   vowel: VOWELS[].key のいずれか
+   ========================================================= */
+var GROUPS = { short:"短母音", long:"長母音", diph:"二重母音", weak:"弱母音(あいまい母音)" };
+
+var VOWELS = [
+  {key:"ɪ", ipa:"/ɪ/", label:"イ（短）", group:"short", sample:"ship"},
+  {key:"e", ipa:"/e/", label:"エ", group:"short", sample:"bed"},
+  {key:"æ", ipa:"/æ/", label:"ア（口を横に）", group:"short", sample:"cat"},
+  {key:"ʌ", ipa:"/ʌ/", label:"ア（短く）", group:"short", sample:"cup"},
+  {key:"ɒ", ipa:"/ɒ/", label:"オ（短）", group:"short", sample:"hot"},
+  {key:"ʊ", ipa:"/ʊ/", label:"ウ（短）", group:"short", sample:"book"},
+  {key:"iː", ipa:"/iː/", label:"イー（長）", group:"long", sample:"see"},
+  {key:"ɑː", ipa:"/ɑː/", label:"アー（長）", group:"long", sample:"car"},
+  {key:"ɔː", ipa:"/ɔː/", label:"オー（長）", group:"long", sample:"call"},
+  {key:"uː", ipa:"/uː/", label:"ウー（長）", group:"long", sample:"blue"},
+  {key:"ɜː", ipa:"/ɜː/", label:"アー（口あいまい）", group:"long", sample:"bird"},
+  {key:"eɪ", ipa:"/eɪ/", label:"エイ", group:"diph", sample:"day"},
+  {key:"aɪ", ipa:"/aɪ/", label:"アイ", group:"diph", sample:"high"},
+  {key:"ɔɪ", ipa:"/ɔɪ/", label:"オイ", group:"diph", sample:"boy"},
+  {key:"aʊ", ipa:"/aʊ/", label:"アウ", group:"diph", sample:"now"},
+  {key:"əʊ", ipa:"/əʊ/", label:"オウ", group:"diph", sample:"go"},
+  {key:"ɪə", ipa:"/ɪə/", label:"イア", group:"diph", sample:"here"},
+  {key:"eə", ipa:"/eə/", label:"エア", group:"diph", sample:"stair"},
+  {key:"ə", ipa:"/ə/", label:"あいまい母音(schwa)", group:"weak", sample:"about"}
+];
+var VMAP = {}; VOWELS.forEach(function(v){ VMAP[v.key]=v; });
+
+var TOPICS = [
+  {key:"business", label:"経営/ビジネス"},
+  {key:"ai", label:"AIエージェント活用"},
+  {key:"trail", label:"山道階段(NOBOROKKA)"},
+  {key:"ec", label:"EC運営"}
+];
+var TMAP = {}; TOPICS.forEach(function(t){ TMAP[t.key]=t; });
+
+var WORDS = [
+  // ── ɪ ──
+  {id:"w01",word:"ship",ipa:"/ʃɪp/",vowel:"ɪ",topic:"ec",meaning:"出荷する",kana:"シップ",ex_en:"We ship every order within two days.",ex_ja:"私たちはすべての注文を2日以内に出荷します。"},
+  {id:"w02",word:"list",ipa:"/lɪst/",vowel:"ɪ",topic:"ec",meaning:"出品/リスト",kana:"リスト",ex_en:"I add a new product to the list today.",ex_ja:"今日、新しい製品をリストに追加します。"},
+  {id:"w03",word:"click",ipa:"/klɪk/",vowel:"ɪ",topic:"ec",meaning:"クリックする",kana:"クリック",ex_en:"Many people click the buy button at night.",ex_ja:"多くの人が夜に購入ボタンをクリックします。"},
+  {id:"w04",word:"fix",ipa:"/fɪks/",vowel:"ɪ",topic:"ai",meaning:"直す",kana:"フィックス",ex_en:"The AI agent helps me fix small problems.",ex_ja:"AIエージェントは小さな問題を直す手伝いをします。"},
+  {id:"w05",word:"risk",ipa:"/rɪsk/",vowel:"ɪ",topic:"trail",meaning:"危険・リスク",kana:"リスク",ex_en:"A safe step lowers the risk on the slope.",ex_ja:"安全な一歩が斜面のリスクを下げます。"},
+  // ── e ──
+  {id:"w06",word:"sell",ipa:"/sel/",vowel:"e",topic:"ec",meaning:"売る",kana:"セル",ex_en:"We sell our stairs on Amazon in the US.",ex_ja:"私たちは米国のAmazonで階段を売ります。"},
+  {id:"w07",word:"send",ipa:"/send/",vowel:"e",topic:"business",meaning:"送る",kana:"センド",ex_en:"I send the report to the team every week.",ex_ja:"私は毎週チームに報告書を送ります。"},
+  {id:"w08",word:"check",ipa:"/tʃek/",vowel:"e",topic:"ai",meaning:"確認する",kana:"チェック",ex_en:"The agent checks my email and makes a list.",ex_ja:"エージェントはメールを確認してリストを作ります。"},
+  {id:"w09",word:"step",ipa:"/step/",vowel:"e",topic:"trail",meaning:"段・一歩",kana:"ステップ",ex_en:"Each step on the trail is safe and strong.",ex_ja:"登山道の各段は安全で丈夫です。"},
+  {id:"w10",word:"tech",ipa:"/tek/",vowel:"e",topic:"ai",meaning:"技術",kana:"テック",ex_en:"We use simple tech to save time at work.",ex_ja:"私たちは仕事の時間を省くため簡単な技術を使います。"},
+  // ── æ ──
+  {id:"w11",word:"plan",ipa:"/plæn/",vowel:"æ",topic:"business",meaning:"計画",kana:"プラン",ex_en:"We make a clear plan for the new year.",ex_ja:"私たちは新年の明確な計画を立てます。"},
+  {id:"w12",word:"app",ipa:"/æp/",vowel:"æ",topic:"ai",meaning:"アプリ",kana:"アップ",ex_en:"This app helps me practice English every day.",ex_ja:"このアプリは毎日英語を練習する手伝いをします。"},
+  {id:"w13",word:"track",ipa:"/træk/",vowel:"æ",topic:"ec",meaning:"追跡する",kana:"トラック",ex_en:"We track each order from the shop to the home.",ex_ja:"私たちは各注文を店から家まで追跡します。"},
+  {id:"w14",word:"channel",ipa:"/ˈtʃæn.l/",vowel:"æ",topic:"business",meaning:"販路・チャンネル",kana:"チャネル",ex_en:"We use three sales channels for our products.",ex_ja:"私たちは製品に3つの販路を使います。"},
+  {id:"w15",word:"value",ipa:"/ˈvæl.juː/",vowel:"æ",topic:"business",meaning:"価値",kana:"バリュー",ex_en:"We give good value to every customer.",ex_ja:"私たちはすべてのお客様に良い価値を提供します。"},
+  // ── ʌ ──
+  {id:"w16",word:"sun",ipa:"/sʌn/",vowel:"ʌ",topic:"trail",meaning:"太陽",kana:"サン",ex_en:"The FRP stairs stay strong under the hot sun.",ex_ja:"FRPの階段は暑い太陽の下でも丈夫なままです。"},
+  {id:"w17",word:"run",ipa:"/rʌn/",vowel:"ʌ",topic:"ai",meaning:"実行する",kana:"ラン",ex_en:"The agent runs a task for me every morning.",ex_ja:"エージェントは毎朝私のためにタスクを実行します。"},
+  {id:"w18",word:"summary",ipa:"/ˈsʌm.ə.ri/",vowel:"ʌ",topic:"ai",meaning:"要約",kana:"サマリー",ex_en:"The AI writes a short summary every morning.",ex_ja:"AIは毎朝短い要約を書きます。"},
+  {id:"w19",word:"customer",ipa:"/ˈkʌs.tə.mər/",vowel:"ʌ",topic:"ec",meaning:"顧客",kana:"カスタマー",ex_en:"Each customer leaves a review after the sale.",ex_ja:"各顧客は購入後にレビューを残します。"},
+  {id:"w20",word:"budget",ipa:"/ˈbʌdʒ.ɪt/",vowel:"ʌ",topic:"business",meaning:"予算",kana:"バジェット",ex_en:"We keep the budget small but safe.",ex_ja:"私たちは予算を小さくも安全に保ちます。"},
+  // ── ɒ ──
+  {id:"w21",word:"stock",ipa:"/stɒk/",vowel:"ɒ",topic:"ec",meaning:"在庫",kana:"ストック",ex_en:"We check the stock before we ship an order.",ex_ja:"注文を出荷する前に在庫を確認します。"},
+  {id:"w22",word:"box",ipa:"/bɒks/",vowel:"ɒ",topic:"ec",meaning:"箱",kana:"ボックス",ex_en:"We pack each ladder in a strong box.",ex_ja:"私たちは各はしごを丈夫な箱に詰めます。"},
+  {id:"w23",word:"product",ipa:"/ˈprɒd.ʌkt/",vowel:"ɒ",topic:"business",meaning:"製品",kana:"プロダクト",ex_en:"Our main product is a safe slope stair.",ex_ja:"私たちの主力製品は安全な斜面階段です。"},
+  {id:"w24",word:"shop",ipa:"/ʃɒp/",vowel:"ɒ",topic:"ec",meaning:"買い物する・店",kana:"ショップ",ex_en:"People shop on their phones late at night.",ex_ja:"人々は夜遅くにスマホで買い物をします。"},
+  {id:"w25",word:"profit",ipa:"/ˈprɒf.ɪt/",vowel:"ɒ",topic:"business",meaning:"利益",kana:"プロフィット",ex_en:"We watch the profit on every product.",ex_ja:"私たちは各製品の利益を見ます。"},
+  // ── ʊ ──
+  {id:"w26",word:"book",ipa:"/bʊk/",vowel:"ʊ",topic:"business",meaning:"予約する",kana:"ブック",ex_en:"Customers book a call to ask about the stairs.",ex_ja:"お客様は階段について尋ねるため通話を予約します。"},
+  {id:"w27",word:"put",ipa:"/pʊt/",vowel:"ʊ",topic:"trail",meaning:"置く・設置する",kana:"プット",ex_en:"We put each step into the slope by hand.",ex_ja:"私たちは各段を手で斜面に設置します。"},
+  {id:"w28",word:"full",ipa:"/fʊl/",vowel:"ʊ",topic:"ec",meaning:"いっぱいの",kana:"フル",ex_en:"The warehouse is full of new ladders.",ex_ja:"倉庫は新しいはしごでいっぱいです。"},
+  {id:"w29",word:"look",ipa:"/lʊk/",vowel:"ʊ",topic:"ec",meaning:"見る",kana:"ルック",ex_en:"Customers look at the photos before they buy.",ex_ja:"お客様は買う前に写真を見ます。"},
+  {id:"w30",word:"good",ipa:"/ɡʊd/",vowel:"ʊ",topic:"business",meaning:"良い",kana:"グッド",ex_en:"We make good products for a safe step.",ex_ja:"私たちは安全な一歩のため良い製品を作ります。"},
+  // ── iː ──
+  {id:"w31",word:"fee",ipa:"/fiː/",vowel:"iː",topic:"ec",meaning:"手数料",kana:"フィー",ex_en:"Amazon charges a referral fee on each sale.",ex_ja:"Amazonは販売ごとに紹介手数料を取ります。"},
+  {id:"w32",word:"team",ipa:"/tiːm/",vowel:"iː",topic:"business",meaning:"チーム",kana:"チーム",ex_en:"Our AI team helps me run the company.",ex_ja:"私たちのAIチームは会社の運営を手伝います。"},
+  {id:"w33",word:"need",ipa:"/niːd/",vowel:"iː",topic:"business",meaning:"必要とする",kana:"ニード",ex_en:"Customers need a safe way up the slope.",ex_ja:"お客様は斜面を安全に上る方法を必要とします。"},
+  {id:"w34",word:"meet",ipa:"/miːt/",vowel:"iː",topic:"business",meaning:"会う・達する",kana:"ミート",ex_en:"We meet our goals with small steps.",ex_ja:"私たちは小さな一歩で目標を達成します。"},
+  {id:"w35",word:"free",ipa:"/friː/",vowel:"iː",topic:"ec",meaning:"無料の",kana:"フリー",ex_en:"Shipping is free for large orders.",ex_ja:"大口注文は送料が無料です。"},
+  // ── ɑː ──
+  {id:"w36",word:"market",ipa:"/ˈmɑː.kɪt/",vowel:"ɑː",topic:"business",meaning:"市場",kana:"マーケット",ex_en:"The US market is large for our stairs.",ex_ja:"米国市場は私たちの階段にとって大きいです。"},
+  {id:"w37",word:"start",ipa:"/stɑːt/",vowel:"ɑː",topic:"business",meaning:"始める",kana:"スタート",ex_en:"We start with a small but sure step.",ex_ja:"私たちは小さくも確かな一歩から始めます。"},
+  {id:"w38",word:"hard",ipa:"/hɑːd/",vowel:"ɑː",topic:"trail",meaning:"硬い・難しい",kana:"ハード",ex_en:"The ground is hard, so we need strong steps.",ex_ja:"地面が硬いので丈夫な段が必要です。"},
+  {id:"w39",word:"part",ipa:"/pɑːt/",vowel:"ɑː",topic:"ec",meaning:"部品",kana:"パート",ex_en:"Each part of the ladder is light and strong.",ex_ja:"はしごの各部品は軽くて丈夫です。"},
+  {id:"w40",word:"large",ipa:"/lɑːdʒ/",vowel:"ɑː",topic:"ec",meaning:"大きい",kana:"ラージ",ex_en:"We sell large and small sizes online.",ex_ja:"私たちは大小のサイズをオンラインで売ります。"},
+  // ── ɔː ──
+  {id:"w41",word:"order",ipa:"/ˈɔː.dər/",vowel:"ɔː",topic:"ec",meaning:"注文",kana:"オーダー",ex_en:"We get many orders from the US store.",ex_ja:"私たちは米国の店から多くの注文を受けます。"},
+  {id:"w42",word:"call",ipa:"/kɔːl/",vowel:"ɔː",topic:"business",meaning:"電話する・通話",kana:"コール",ex_en:"I call the supplier about the new parts.",ex_ja:"私は新しい部品について仕入先に電話します。"},
+  {id:"w43",word:"report",ipa:"/rɪˈpɔːt/",vowel:"ɔː",topic:"business",meaning:"報告",kana:"リポート",ex_en:"The agent sends a short report each day.",ex_ja:"エージェントは毎日短い報告を送ります。"},
+  {id:"w44",word:"support",ipa:"/səˈpɔːt/",vowel:"ɔː",topic:"ec",meaning:"支援する",kana:"サポート",ex_en:"We support every customer after the sale.",ex_ja:"私たちは販売後もすべてのお客様を支援します。"},
+  {id:"w45",word:"store",ipa:"/stɔː/",vowel:"ɔː",topic:"ec",meaning:"店・ストア",kana:"ストア",ex_en:"Our online store is open every day.",ex_ja:"私たちのオンラインストアは毎日開いています。"},
+  // ── uː ──
+  {id:"w46",word:"tool",ipa:"/tuːl/",vowel:"uː",topic:"ai",meaning:"道具・ツール",kana:"トゥール",ex_en:"AI is a useful tool for a small team.",ex_ja:"AIは小さなチームに役立つ道具です。"},
+  {id:"w47",word:"group",ipa:"/ɡruːp/",vowel:"uː",topic:"business",meaning:"グループ",kana:"グループ",ex_en:"We sell to a large group of farms.",ex_ja:"私たちは大きな農家グループに販売します。"},
+  {id:"w48",word:"review",ipa:"/rɪˈvjuː/",vowel:"uː",topic:"ec",meaning:"レビュー・評価",kana:"レビュー",ex_en:"A good review brings more buyers.",ex_ja:"良いレビューはより多くの買い手を呼びます。"},
+  {id:"w49",word:"route",ipa:"/ruːt/",vowel:"uː",topic:"trail",meaning:"経路・巡視路",kana:"ルート",ex_en:"Workers use the route to check the power lines.",ex_ja:"作業員は送電線を点検するため巡視路を使います。"},
+  {id:"w50",word:"choose",ipa:"/tʃuːz/",vowel:"uː",topic:"ec",meaning:"選ぶ",kana:"チューズ",ex_en:"Customers choose the size they need.",ex_ja:"お客様は必要なサイズを選びます。"},
+  // ── ɜː ──
+  {id:"w51",word:"work",ipa:"/wɜːk/",vowel:"ɜː",topic:"business",meaning:"働く・仕事",kana:"ワーク",ex_en:"We work hard to make a safe step.",ex_ja:"私たちは安全な一歩のため懸命に働きます。"},
+  {id:"w52",word:"service",ipa:"/ˈsɜː.vɪs/",vowel:"ɜː",topic:"ec",meaning:"サービス",kana:"サービス",ex_en:"Good service brings customers back.",ex_ja:"良いサービスはお客様を呼び戻します。"},
+  {id:"w53",word:"learn",ipa:"/lɜːn/",vowel:"ɜː",topic:"ai",meaning:"学ぶ",kana:"ラーン",ex_en:"I learn English to grow the business.",ex_ja:"私はビジネスを伸ばすため英語を学びます。"},
+  {id:"w54",word:"word",ipa:"/wɜːd/",vowel:"ɜː",topic:"ai",meaning:"単語・言葉",kana:"ワード",ex_en:"The agent finds the right word for me.",ex_ja:"エージェントは私に合った言葉を見つけます。"},
+  {id:"w55",word:"first",ipa:"/fɜːst/",vowel:"ɜː",topic:"trail",meaning:"最初・第一",kana:"ファースト",ex_en:"Safety comes first on every trail.",ex_ja:"安全はどの登山道でも最優先です。"},
+  // ── eɪ ──
+  {id:"w56",word:"sale",ipa:"/seɪl/",vowel:"eɪ",topic:"ec",meaning:"販売・セール",kana:"セール",ex_en:"A big sale starts on the website today.",ex_ja:"大きなセールが今日サイトで始まります。"},
+  {id:"w57",word:"agent",ipa:"/ˈeɪ.dʒənt/",vowel:"eɪ",topic:"ai",meaning:"エージェント",kana:"エージェント",ex_en:"My AI agent plans my day every morning.",ex_ja:"私のAIエージェントは毎朝一日を計画します。"},
+  {id:"w58",word:"trade",ipa:"/treɪd/",vowel:"eɪ",topic:"business",meaning:"取引",kana:"トレード",ex_en:"We trade with power companies in Japan.",ex_ja:"私たちは日本の電力会社と取引します。"},
+  {id:"w59",word:"data",ipa:"/ˈdeɪ.tə/",vowel:"eɪ",topic:"ai",meaning:"データ",kana:"データ",ex_en:"The agent reads the sales data for me.",ex_ja:"エージェントは私のため売上データを読みます。"},
+  {id:"w60",word:"safe",ipa:"/seɪf/",vowel:"eɪ",topic:"trail",meaning:"安全な",kana:"セーフ",ex_en:"Our stairs make a safe step on the slope.",ex_ja:"私たちの階段は斜面で安全な一歩を作ります。"},
+  // ── aɪ ──
+  {id:"w61",word:"price",ipa:"/praɪs/",vowel:"aɪ",topic:"ec",meaning:"価格",kana:"プライス",ex_en:"We set a fair price for each item.",ex_ja:"私たちは各商品に公正な価格を設定します。"},
+  {id:"w62",word:"design",ipa:"/dɪˈzaɪn/",vowel:"aɪ",topic:"trail",meaning:"設計・デザイン",kana:"デザイン",ex_en:"The design uses the natural shape of the slope.",ex_ja:"その設計は斜面の自然な形を活かします。"},
+  {id:"w63",word:"online",ipa:"/ˌɒnˈlaɪn/",vowel:"aɪ",topic:"ec",meaning:"オンライン",kana:"オンライン",ex_en:"We sell our ladders online and in shops.",ex_ja:"私たちははしごをオンラインと店で売ります。"},
+  {id:"w64",word:"item",ipa:"/ˈaɪ.təm/",vowel:"aɪ",topic:"ec",meaning:"商品・品目",kana:"アイテム",ex_en:"Each item ships in a strong box.",ex_ja:"各商品は丈夫な箱で出荷されます。"},
+  {id:"w65",word:"light",ipa:"/laɪt/",vowel:"aɪ",topic:"trail",meaning:"軽い",kana:"ライト",ex_en:"The FRP stairs are light and easy to carry.",ex_ja:"FRPの階段は軽くて運びやすいです。"},
+  // ── ɔɪ ──
+  {id:"w66",word:"choice",ipa:"/tʃɔɪs/",vowel:"ɔɪ",topic:"business",meaning:"選択",kana:"チョイス",ex_en:"We make a clear choice and focus on it.",ex_ja:"私たちは明確な選択をしてそれに集中します。"},
+  {id:"w67",word:"point",ipa:"/pɔɪnt/",vowel:"ɔɪ",topic:"business",meaning:"点・要点",kana:"ポイント",ex_en:"The main point is a safe and small step.",ex_ja:"要点は安全で小さな一歩です。"},
+  {id:"w68",word:"join",ipa:"/dʒɔɪn/",vowel:"ɔɪ",topic:"business",meaning:"加わる",kana:"ジョイン",ex_en:"New farms join our customer list each year.",ex_ja:"新しい農家が毎年顧客リストに加わります。"},
+  {id:"w69",word:"enjoy",ipa:"/ɪnˈdʒɔɪ/",vowel:"ɔɪ",topic:"ec",meaning:"楽しむ",kana:"エンジョイ",ex_en:"Customers enjoy an easy and safe climb.",ex_ja:"お客様は楽で安全な登りを楽しみます。"},
+  {id:"w70",word:"voice",ipa:"/vɔɪs/",vowel:"ɔɪ",topic:"ai",meaning:"声",kana:"ボイス",ex_en:"The app reads each word with a clear voice.",ex_ja:"アプリは各単語を明瞭な声で読みます。"},
+  // ── aʊ ──
+  {id:"w71",word:"mountain",ipa:"/ˈmaʊn.tɪn/",vowel:"aʊ",topic:"trail",meaning:"山",kana:"マウンテン",ex_en:"We build safe paths on the mountain.",ex_ja:"私たちは山に安全な道を作ります。"},
+  {id:"w72",word:"down",ipa:"/daʊn/",vowel:"aʊ",topic:"trail",meaning:"下へ",kana:"ダウン",ex_en:"The stairs help workers go up and down safely.",ex_ja:"階段は作業員が安全に上り下りする手伝いをします。"},
+  {id:"w73",word:"account",ipa:"/əˈkaʊnt/",vowel:"aʊ",topic:"ec",meaning:"アカウント・口座",kana:"アカウント",ex_en:"We open a seller account on Amazon US.",ex_ja:"私たちはAmazon米国に出品者アカウントを開きます。"},
+  {id:"w74",word:"ground",ipa:"/ɡraʊnd/",vowel:"aʊ",topic:"trail",meaning:"地面",kana:"グラウンド",ex_en:"We fix each step to the soft ground.",ex_ja:"私たちは各段を柔らかい地面に固定します。"},
+  {id:"w75",word:"count",ipa:"/kaʊnt/",vowel:"aʊ",topic:"ec",meaning:"数える",kana:"カウント",ex_en:"We count the stock at the end of the month.",ex_ja:"私たちは月末に在庫を数えます。"},
+  // ── əʊ ──
+  {id:"w76",word:"slope",ipa:"/sləʊp/",vowel:"əʊ",topic:"trail",meaning:"斜面",kana:"スロープ",ex_en:"We install stairs without cutting the slope.",ex_ja:"私たちは斜面を削らずに階段を設置します。"},
+  {id:"w77",word:"road",ipa:"/rəʊd/",vowel:"əʊ",topic:"trail",meaning:"道",kana:"ロード",ex_en:"The mountain road is steep and narrow.",ex_ja:"山道は急で狭いです。"},
+  {id:"w78",word:"focus",ipa:"/ˈfəʊ.kəs/",vowel:"əʊ",topic:"business",meaning:"集中する",kana:"フォーカス",ex_en:"We focus on a few strong products.",ex_ja:"私たちは少数の強い製品に集中します。"},
+  {id:"w79",word:"total",ipa:"/ˈtəʊ.tl/",vowel:"əʊ",topic:"business",meaning:"合計",kana:"トータル",ex_en:"The total cost stays low for the customer.",ex_ja:"合計コストはお客様にとって低いままです。"},
+  {id:"w80",word:"grow",ipa:"/ɡrəʊ/",vowel:"əʊ",topic:"business",meaning:"成長する",kana:"グロウ",ex_en:"We grow the business with small sure steps.",ex_ja:"私たちは小さく確かな一歩でビジネスを成長させます。"},
+  // ── ɪə ──
+  {id:"w81",word:"here",ipa:"/hɪə/",vowel:"ɪə",topic:"trail",meaning:"ここ",kana:"ヒア",ex_en:"The safe path starts here at the gate.",ex_ja:"安全な道はここの門から始まります。"},
+  {id:"w82",word:"year",ipa:"/jɪə/",vowel:"ɪə",topic:"business",meaning:"年",kana:"イヤー",ex_en:"We sell more stairs every year.",ex_ja:"私たちは毎年より多くの階段を売ります。"},
+  {id:"w83",word:"idea",ipa:"/aɪˈdɪə/",vowel:"ɪə",topic:"ai",meaning:"考え・アイデア",kana:"アイディア",ex_en:"The agent gives me a new idea each week.",ex_ja:"エージェントは毎週新しいアイデアをくれます。"},
+  {id:"w84",word:"clear",ipa:"/klɪə/",vowel:"ɪə",topic:"business",meaning:"明確な",kana:"クリア",ex_en:"We write a clear plan for the team.",ex_ja:"私たちはチームに明確な計画を書きます。"},
+  {id:"w85",word:"near",ipa:"/nɪə/",vowel:"ɪə",topic:"trail",meaning:"近い",kana:"ニア",ex_en:"The new trail is near the power line.",ex_ja:"新しい巡視路は送電線の近くです。"},
+  // ── eə ──
+  {id:"w86",word:"stair",ipa:"/steə/",vowel:"eə",topic:"trail",meaning:"階段",kana:"ステア",ex_en:"Our FRP stair fits the natural slope.",ex_ja:"私たちのFRP階段は自然な斜面に合います。"},
+  {id:"w87",word:"care",ipa:"/keə/",vowel:"eə",topic:"business",meaning:"注意・世話",kana:"ケア",ex_en:"We make each step with great care.",ex_ja:"私たちは各段を細心の注意で作ります。"},
+  {id:"w88",word:"share",ipa:"/ʃeə/",vowel:"eə",topic:"ec",meaning:"共有する",kana:"シェア",ex_en:"We share photos of the stairs online.",ex_ja:"私たちは階段の写真をオンラインで共有します。"},
+  {id:"w89",word:"repair",ipa:"/rɪˈpeə/",vowel:"eə",topic:"trail",meaning:"修理",kana:"リペア",ex_en:"The stairs need little repair for many years.",ex_ja:"その階段は長年ほとんど修理が要りません。"},
+  {id:"w90",word:"prepare",ipa:"/prɪˈpeə/",vowel:"eə",topic:"business",meaning:"準備する",kana:"プリペア",ex_en:"We prepare the report before the meeting.",ex_ja:"私たちは会議の前に報告書を準備します。"},
+  // ── ə (schwa) ──
+  {id:"w91",word:"about",ipa:"/əˈbaʊt/",vowel:"ə",topic:"business",meaning:"〜について",kana:"アバウト",ex_en:"Customers often ask about the safe stairs.",ex_ja:"お客様はよく安全な階段について尋ねます。"},
+  {id:"w92",word:"supplier",ipa:"/səˈplaɪ.ər/",vowel:"ə",topic:"business",meaning:"仕入先",kana:"サプライヤー",ex_en:"We call the supplier about the new parts.",ex_ja:"私たちは新しい部品について仕入先に電話します。"},
+  {id:"w93",word:"agenda",ipa:"/əˈdʒen.də/",vowel:"ə",topic:"business",meaning:"議題",kana:"アジェンダ",ex_en:"The agent makes the agenda for the meeting.",ex_ja:"エージェントは会議の議題を作ります。"},
+  {id:"w94",word:"again",ipa:"/əˈɡen/",vowel:"ə",topic:"ai",meaning:"再び",kana:"アゲイン",ex_en:"I listen to the word again and again.",ex_ja:"私はその単語を何度も聞きます。"},
+  {id:"w95",word:"ago",ipa:"/əˈɡəʊ/",vowel:"ə",topic:"business",meaning:"〜前に",kana:"アゴウ",ex_en:"We started this work fifty years ago.",ex_ja:"私たちはこの仕事を50年前に始めました。"}
+];
+
+// ミニマルペア（聞き分け）: a/b と各母音キー
+var PAIRS = [
+  {a:"ship", ai:"/ʃɪp/", av:"ɪ",  b:"sheep", bi:"/ʃiːp/", bv:"iː"},
+  {a:"fit",  ai:"/fɪt/", av:"ɪ",  b:"feet",  bi:"/fiːt/", bv:"iː"},
+  {a:"live", ai:"/lɪv/", av:"ɪ",  b:"leave", bi:"/liːv/", bv:"iː"},
+  {a:"cat",  ai:"/kæt/", av:"æ",  b:"cut",   bi:"/kʌt/",  bv:"ʌ"},
+  {a:"ran",  ai:"/ræn/", av:"æ",  b:"run",   bi:"/rʌn/",  bv:"ʌ"},
+  {a:"bad",  ai:"/bæd/", av:"æ",  b:"bed",   bi:"/bed/",  bv:"e"},
+  {a:"full", ai:"/fʊl/", av:"ʊ",  b:"fool",  bi:"/fuːl/", bv:"uː"},
+  {a:"pull", ai:"/pʊl/", av:"ʊ",  b:"pool",  bi:"/puːl/", bv:"uː"},
+  {a:"not",  ai:"/nɒt/", av:"ɒ",  b:"note",  bi:"/nəʊt/", bv:"əʊ"},
+  {a:"work", ai:"/wɜːk/",av:"ɜː", b:"walk",  bi:"/wɔːk/", bv:"ɔː"},
+  {a:"hat",  ai:"/hæt/", av:"æ",  b:"heart", bi:"/hɑːt/", bv:"ɑː"},
+  {a:"cost", ai:"/kɒst/",av:"ɒ",  b:"coast", bi:"/kəʊst/",bv:"əʊ"}
+];
+
+/* =========================================================
+   App.Store  ―― localStorage ラッパー（try/catch保護）
+   ========================================================= */
+var Store = {
+  K:"hemmi_eng_vowels_v1",
+  data:null,
+  defaults:function(){ return {
+    settings:{accent:"US", rate:"normal", repeat:3, kana:false, interval:"same"},
+    heard:{},                 // {wordId: 回数}
+    quiz:{ vowel:{} },        // vowel: {key:{correct,total}}
+    quizPlayed:0, quizCorrect:0
+  };},
+  load:function(){
+    try{
+      var raw=localStorage.getItem(this.K);
+      this.data = raw ? Object.assign(this.defaults(), JSON.parse(raw)) : this.defaults();
+    }catch(e){ this.data=this.defaults(); }
+    // 構造の保険
+    if(!this.data.settings) this.data.settings=this.defaults().settings;
+    if(!this.data.heard) this.data.heard={};
+    if(!this.data.quiz) this.data.quiz={vowel:{}};
+    if(!this.data.quiz.vowel) this.data.quiz.vowel={};
+    return this.data;
+  },
+  save:function(){ try{ localStorage.setItem(this.K, JSON.stringify(this.data)); }catch(e){} },
+  settings:function(){ return this.data.settings; },
+  setSetting:function(k,v){ this.data.settings[k]=v; this.save(); },
+  bumpHeard:function(id){ this.data.heard[id]=(this.data.heard[id]||0)+1; this.save(); },
+  heardOf:function(id){ return this.data.heard[id]||0; },
+  recordQuiz:function(vowelKey, correct){
+    this.data.quizPlayed++; if(correct) this.data.quizCorrect++;
+    if(vowelKey){
+      var v=this.data.quiz.vowel[vowelKey]||{correct:0,total:0};
+      v.total++; if(correct) v.correct++;
+      this.data.quiz.vowel[vowelKey]=v;
+    }
+    this.save();
+  },
+  reset:function(){ this.data=this.defaults(); this.save(); }
+};
+
+/* =========================================================
+   App.Speech  ―― Web Speech API ラッパー
+   ========================================================= */
+var Speech = {
+  supported: (typeof window!=="undefined" && "speechSynthesis" in window),
+  voices:[], voice:null, unlocked:false,
+  init:function(){
+    if(!this.supported){ Controller.showVoiceWarn("お使いのブラウザは音声合成（読み上げ）に未対応です。Safari か Chrome の最新版でお試しください。意味・発音記号の表示は使えます。"); return; }
+    this.loadVoices();
+    try{ window.speechSynthesis.onvoiceschanged = this.loadVoices.bind(this); }catch(e){}
+    // voices が遅延ロードされる端末向けポーリング
+    var tries=0, self=this;
+    var t=setInterval(function(){
+      tries++;
+      if(self.voices.length || tries>=12){ clearInterval(t); self.loadVoices(); if(!self.voice) Controller.checkVoice(); }
+    },250);
+  },
+  loadVoices:function(){
+    if(!this.supported) return;
+    try{ this.voices = window.speechSynthesis.getVoices()||[]; }catch(e){ this.voices=[]; }
+    this.pick();
+  },
+  pick:function(){
+    var accent = Store.settings().accent;
+    var en = this.voices.filter(function(v){ return /^en/i.test(v.lang||""); });
+    if(!en.length){ this.voice=null; return; }
+    var wantTag = accent==="UK" ? "gb" : "us";
+    var names = accent==="UK"
+      ? ["Daniel","Google UK English","Kate","Serena","Arthur","Sonia"]
+      : ["Samantha","Google US English","Aaron","Alex","Nicky","Ava","Joelle"];
+    var byName=null;
+    for(var i=0;i<names.length;i++){
+      var nm=names[i];
+      var hit=en.filter(function(v){ return (v.name||"").indexOf(nm)>=0; })
+              .sort(function(a,b){ return (b.lang.toLowerCase().indexOf(wantTag)>=0?1:0)-(a.lang.toLowerCase().indexOf(wantTag)>=0?1:0); })[0];
+      if(hit){ byName=hit; break; }
+    }
+    this.voice = byName
+      || en.filter(function(v){ return v.lang.toLowerCase().indexOf(wantTag)>=0; })[0]
+      || en.filter(function(v){ return v.lang.toLowerCase()==="en-"+wantTag; })[0]
+      || en[0];
+    Controller.checkVoice();
+  },
+  langForAccent:function(){ return Store.settings().accent==="UK" ? "en-GB" : "en-US"; },
+  unlock:function(){
+    if(!this.supported || this.unlocked) return;
+    try{
+      var u=new SpeechSynthesisUtterance(" ");
+      u.volume=0; u.lang=this.langForAccent();
+      if(this.voice) u.voice=this.voice;
+      window.speechSynthesis.speak(u);
+      this.unlocked=true;
+      Controller.hideUnlock();
+    }catch(e){}
+  },
+  cancel:function(){ try{ window.speechSynthesis.cancel(); }catch(e){} }
+};
+
+// onend 連鎖キュー（タイマー不使用）
+function SpeechQueue(){ this.items=[]; this.active=false; this.onDone=null; }
+SpeechQueue.prototype.play=function(items, onDone){
+  if(!Speech.supported){ if(onDone)onDone(); return; }
+  Speech.cancel();                 // 既存を必ずクリア（多重再生防止）
+  this.items = items.slice();
+  this.onDone = onDone||null;
+  this.active = true;
+  this._next();                    // ★この最初の呼び出しはタップ同期内で行うこと
+};
+SpeechQueue.prototype.stop=function(){ this.items=[]; this.active=false; Speech.cancel(); };
+SpeechQueue.prototype._next=function(){
+  var self=this;
+  if(!this.items.length){ this.active=false; if(this.onDone){ var d=this.onDone; this.onDone=null; d(); } return; }
+  var it=this.items.shift();
+  var u=new SpeechSynthesisUtterance(it.text);
+  u.lang = Speech.langForAccent();
+  if(Speech.voice) u.voice=Speech.voice;
+  u.rate = it.rate || 1.0;
+  u.onend = function(){ self._next(); };
+  u.onerror = function(){ self._next(); };  // エラーでも止めず次へ
+  try{ window.speechSynthesis.speak(u); }
+  catch(e){ self._next(); }
+};
+var queue = new SpeechQueue();
+
+// 再生アイテム生成ヘルパ
+function rateVal(forceSlow){ return forceSlow ? 0.7 : (Store.settings().rate==="slow" ? 0.7 : 1.0); }
+function itemsWord(w, forceSlow){ return [{text:w.word, rate:rateVal(forceSlow)}]; }
+function itemsRepeat(w){ var n=Store.settings().repeat||3, r=rateVal(false), a=[]; for(var i=0;i<n;i++) a.push({text:w.word, rate:r}); return a; }
+function itemsSentence(w, forceSlow){ return [{text:w.ex_en, rate:rateVal(forceSlow)}]; }
+function itemsCombo(w){ var r=rateVal(false); return [{text:w.word,rate:r},{text:w.word,rate:r},{text:w.ex_en,rate:r}]; }
+
+/* =========================================================
+   helpers
+   ========================================================= */
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];}); }
+function shuffle(arr){ var a=arr.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+function sample(arr,n){ return shuffle(arr).slice(0,n); }
+function byId(id){ for(var i=0;i<WORDS.length;i++) if(WORDS[i].id===id) return WORDS[i]; return null; }
+
+/* =========================================================
+   App.View  ―― 描画
+   ========================================================= */
+var learnTopicFilter = {}; // topicKey -> bool (空=全部)
+function activeLearnTopics(){
+  var keys=Object.keys(learnTopicFilter).filter(function(k){return learnTopicFilter[k];});
+  return keys.length? keys : TOPICS.map(function(t){return t.key;});
+}
+// 学ぶ画面の表示順（グループ→母音→単語、トピック絞り込み反映）
+function orderedLearnWords(){
+  var topics=activeLearnTopics(), out=[];
+  ["short","long","diph","weak"].forEach(function(g){
+    VOWELS.filter(function(v){return v.group===g;}).forEach(function(v){
+      WORDS.filter(function(w){ return w.vowel===v.key && topics.indexOf(w.topic)>=0; })
+           .forEach(function(w){ out.push(w); });
+    });
+  });
+  return out;
+}
+
+/* =========================================================
+   AutoPlay  ―― 例文を6回ずつ自動再生して次の単語へ
+   各再生の間隔 = 実測した再生時間 × 倍率（短い0.5／同じ1.0／長い1.8）
+   ========================================================= */
+var AutoPlay = {
+  on:false, words:[], wi:0, rep:0, REPS:6, timer:null, watchdog:null, curId:null, prevCard:null,
+  factor:function(){ var m=Store.settings().interval; return m==="short"?0.5 : (m==="long"?1.8 : 1.0); },
+  toggle:function(){ if(this.on) this.stop(); else this.start(); },
+  start:function(startId){
+    if(!Speech.supported){ this.setStatus("この端末は音声合成に未対応のため自動再生できません。"); return; }
+    var list=orderedLearnWords();
+    if(!list.length){ this.setStatus("再生する単語がありません。"); return; }
+    var idx=0;
+    if(startId){ for(var i=0;i<list.length;i++){ if(list[i].id===startId){ idx=i; break; } } }
+    Speech.unlock(); this.clearTimers(); Speech.cancel();
+    this.words=list; this.wi=idx; this.rep=0; this.on=true;
+    this._step();
+  },
+  stop:function(){ this.on=false; this.clearTimers(); Speech.cancel(); this.curId=null; this.render(); },
+  clearTimers:function(){ if(this.timer){clearTimeout(this.timer);this.timer=null;} if(this.watchdog){clearTimeout(this.watchdog);this.watchdog=null;} },
+  finish:function(){ this.on=false; this.clearTimers(); this.curId=null; this.render(); this.setStatus("✅ 自動再生が終わりました。お疲れさまでした。"); },
+  _step:function(){
+    var self=this;
+    if(!this.on) return;
+    if(this.wi>=this.words.length){ this.finish(); return; }
+    var w=this.words[this.wi]; this.curId=w.id;
+    this.render();
+    var t0=Date.now(), settled=false;
+    function done(){
+      if(settled) return; settled=true;
+      if(self.watchdog){ clearTimeout(self.watchdog); self.watchdog=null; }
+      if(!self.on) return;
+      var dur=Math.max(600, Date.now()-t0);
+      Store.bumpHeard(w.id); self.updateHeard(w.id);
+      self.rep++;
+      if(self.rep>=self.REPS){ self.rep=0; self.wi++; }
+      if(self.wi>=self.words.length){ self.finish(); return; }
+      self.timer=setTimeout(function(){ self._step(); }, Math.round(dur*self.factor()));
+    }
+    Speech.cancel();
+    try{
+      var u=new SpeechSynthesisUtterance(w.ex_en);
+      u.lang=Speech.langForAccent(); if(Speech.voice) u.voice=Speech.voice; u.rate=rateVal(false);
+      u.onend=done; u.onerror=done;
+      window.speechSynthesis.speak(u);
+      this.watchdog=setTimeout(done, 16000);   // onendが来ない端末向けの保険
+    }catch(e){ done(); }
+  },
+  updateHeard:function(id){ var hb=document.getElementById("heard-"+id); if(hb) hb.textContent=Store.heardOf(id); },
+  setStatus:function(msg){ var st=document.getElementById("autoStatus"); if(st) st.textContent=msg; },
+  render:function(){
+    var btn=document.getElementById("autoBtn");
+    var changed = (this.prevCard!==this.curId);
+    if(changed && this.prevCard){ var pe=document.getElementById("card-"+this.prevCard); if(pe&&pe.classList) pe.classList.remove("playing"); }
+    if(this.on && this.curId){
+      var ce=document.getElementById("card-"+this.curId);
+      if(ce){ if(ce.classList) ce.classList.add("playing"); if(changed && ce.scrollIntoView){ try{ ce.scrollIntoView({behavior:"smooth",block:"center"}); }catch(e){} } }
+      this.prevCard=this.curId;
+      var w=byId(this.curId);
+      if(btn){ btn.textContent="⏹ 自動再生を停止"; if(btn.classList) btn.classList.add("on"); }
+      this.setStatus("🔊 再生中: "+(w?w.word:"")+"（"+(this.rep+1)+"/"+this.REPS+"回）・ "+(this.wi+1)+"/"+this.words.length+"語");
+    } else {
+      if(this.prevCard){ var pe2=document.getElementById("card-"+this.prevCard); if(pe2&&pe2.classList) pe2.classList.remove("playing"); this.prevCard=null; }
+      if(btn){ btn.textContent="▶▶▶ 自動再生（例文×6）"; if(btn.classList) btn.classList.remove("on"); }
+      this.setStatus("");
+    }
+  }
+};
+
+var View = {
+  renderTopicChips:function(){
+    var el=document.getElementById("topicChips");
+    var act=activeLearnTopics();
+    var allOn = act.length===TOPICS.length;
+    var html='<button class="chip '+(allOn?"on":"")+'" data-topicfilter="__all">すべて</button>';
+    TOPICS.forEach(function(t){
+      var on = learnTopicFilter[t.key];
+      html+='<button class="chip '+(on?"on":"")+'" data-topicfilter="'+t.key+'">'+esc(t.label)+'</button>';
+    });
+    el.innerHTML=html;
+  },
+  renderLearn:function(){
+    this.renderTopicChips();
+    var topics=activeLearnTopics();
+    var kana=Store.settings().kana;
+    var list=document.getElementById("learnList");
+    var html="";
+    ["short","long","diph","weak"].forEach(function(g){
+      var vkeys=VOWELS.filter(function(v){return v.group===g;}).map(function(v){return v.key;});
+      var words=WORDS.filter(function(w){ return vkeys.indexOf(w.vowel)>=0 && topics.indexOf(w.topic)>=0; });
+      if(!words.length) return;
+      html+='<div class="grouphdr">'+GROUPS[g]+'</div>';
+      // 母音ごとに小見出し
+      VOWELS.filter(function(v){return v.group===g;}).forEach(function(v){
+        var ws=words.filter(function(w){return w.vowel===v.key;});
+        if(!ws.length) return;
+        html+='<div class="chiprow"><span class="chip on"><span class="ipa">'+v.ipa+'</span> '+esc(v.label)+'</span></div>';
+        ws.forEach(function(w){ html+=View.card(w, kana); });
+      });
+    });
+    if(!html) html='<div class="empty">選んだトピックに単語がありません。</div>';
+    list.innerHTML=html;
+    document.getElementById("learnHint").textContent="母音の音ごとに単語を確認できます。再生ボタンで繰り返し聞きましょう。";
+  },
+  card:function(w, kana){
+    var t=TMAP[w.topic], v=VMAP[w.vowel];
+    var heard=Store.heardOf(w.id);
+    return ''+
+    '<div class="card" id="card-'+w.id+'">'+
+      '<div class="top">'+
+        '<div><span class="word">'+esc(w.word)+'</span> <span class="ipa">'+esc(w.ipa)+'</span></div>'+
+        '<div class="tags"><span class="tag"><span class="ipa">'+v.ipa+'</span> '+esc(v.label)+'</span>'+
+          '<span class="tag topic">'+esc(t.label)+'</span></div>'+
+      '</div>'+
+      (kana? '<div class="kana">カナ: '+esc(w.kana)+'</div>':'')+
+      '<div class="mean">'+esc(w.meaning)+'</div>'+
+      '<div class="ex"><div class="en">'+esc(w.ex_en)+'</div><div class="ja">'+esc(w.ex_ja)+'</div></div>'+
+      '<div class="btns">'+
+        '<button class="primary" data-act="word" data-id="'+w.id+'">▶ 単語</button>'+
+        '<button data-act="slow" data-id="'+w.id+'">🐢 ゆっくり</button>'+
+        '<button data-act="repeat" data-id="'+w.id+'">🔁 ×'+ (Store.settings().repeat||3) +'</button>'+
+        '<button data-act="sentence" data-id="'+w.id+'">📖 例文</button>'+
+        '<button data-act="combo" data-id="'+w.id+'">▶▶ 単語→例文</button>'+
+        '<button data-act="auto-here" data-id="'+w.id+'">📻 ここから自動再生</button>'+
+        '<button data-act="stop" data-id="'+w.id+'">⏹</button>'+
+      '</div>'+
+      '<div class="heard">👂 聞いた回数: <b id="heard-'+w.id+'">'+heard+'</b></div>'+
+    '</div>';
+  },
+
+  // -------- 進捗 --------
+  renderProgress:function(){
+    var d=Store.data;
+    var totalHeard=0, wordsHeard=0;
+    Object.keys(d.heard).forEach(function(k){ totalHeard+=d.heard[k]; if(d.heard[k]>0) wordsHeard++; });
+    var acc = d.quizPlayed? Math.round(d.quizCorrect/d.quizPlayed*100):0;
+
+    // グループ別 聞いた回数
+    var groupHeard={short:0,long:0,diph:0,weak:0};
+    WORDS.forEach(function(w){ groupHeard[VMAP[w.vowel].group]+=(d.heard[w.id]||0); });
+    var maxG=Math.max(1, groupHeard.short,groupHeard.long,groupHeard.diph,groupHeard.weak);
+
+    // 弱点母音（クイズ正答率が低い順／2回以上出題）
+    var weak=[];
+    Object.keys(d.quiz.vowel).forEach(function(k){
+      var v=d.quiz.vowel[k]; if(v.total>=2){ weak.push({key:k, rate:v.correct/v.total, total:v.total}); }
+    });
+    weak.sort(function(a,b){ return a.rate-b.rate; });
+    weak=weak.slice(0,3);
+
+    var html="";
+    html+='<div class="grouphdr">学習のようす</div>';
+    html+='<div class="card">';
+    html+='<div class="stat"><span>これまで聞いた回数</span><b>'+totalHeard+' 回</b></div>';
+    html+='<div class="stat"><span>聞いた単語数</span><b>'+wordsHeard+' / '+WORDS.length+'</b></div>';
+    html+='<div class="stat"><span>クイズ出題数</span><b>'+d.quizPlayed+' 問</b></div>';
+    html+='<div class="stat" style="border-bottom:0"><span>クイズ正答率</span><b>'+acc+'%</b></div>';
+    html+='</div>';
+
+    html+='<div class="grouphdr">母音グループ別に聞いた回数</div><div class="card">';
+    ["short","long","diph","weak"].forEach(function(g){
+      var val=groupHeard[g];
+      html+='<div class="barrow"><div class="l"><span>'+GROUPS[g]+'</span><span>'+val+'</span></div>'+
+            '<div class="bar"><i style="width:'+Math.round(val/maxG*100)+'%"></i></div></div>';
+    });
+    html+='</div>';
+
+    html+='<div class="grouphdr">苦手な母音 Top3（クイズ結果）</div><div class="card">';
+    if(weak.length){
+      weak.forEach(function(x){
+        var v=VMAP[x.key];
+        html+='<div class="barrow"><div class="l"><span class="danger"><span class="ipa">'+v.ipa+'</span> '+esc(v.label)+'</span>'+
+              '<span>正答 '+Math.round(x.rate*100)+'%（'+x.total+'問）</span></div>'+
+              '<div class="bar"><i style="width:'+Math.round(x.rate*100)+'%"></i></div></div>';
+      });
+      html+='<div class="hint">この母音を「学ぶ」「母音の聞き分けクイズ」で重点的に練習しましょう。</div>';
+    } else {
+      html+='<div class="hint">クイズを解くと、苦手な母音がここに表示されます。</div>';
+    }
+    html+='</div>';
+
+    html+='<button class="linkbtn" data-act="reset">進捗をリセット</button>';
+
+    html+='<details><summary>📱 iPhone での使い方</summary>'+
+      '<p>① Mac でこのファイル <b>english-vowels.html</b> を選び、AirDrop で iPhone に送ります。<br>'+
+      '② iPhone の「ファイル」アプリに保存し、タップして Safari で開きます。<br>'+
+      '③ 最初に画面上部の「🔊 音声を有効化」を一度タップしてください（iOSの仕様で、最初のタップがないと音が出ません）。<br>'+
+      '④ iCloud Drive に置くと Mac と自動で同期できます。</p>'+
+      '<p>※ Chrome の「Google」系の声はネット接続が必要な場合があります。Mac/iPhone内蔵の声（Samantha等）はオフラインでも動きます。</p>'+
+      '</details>';
+
+    document.getElementById("progressBody").innerHTML=html;
+  }
+};
+
+/* =========================================================
+   Quiz
+   ========================================================= */
+var quizTopicFilter={};
+function activeQuizTopics(){
+  var keys=Object.keys(quizTopicFilter).filter(function(k){return quizTopicFilter[k];});
+  return keys.length? keys : TOPICS.map(function(t){return t.key;});
+}
+var Quiz = {
+  mode:null, qs:[], idx:0, score:0, answered:false,
+  renderTopicChips:function(){
+    var el=document.getElementById("quizTopicChips");
+    var act=activeQuizTopics(); var allOn=act.length===TOPICS.length;
+    var html='<button class="chip '+(allOn?"on":"")+'" data-quiztopic="__all">すべて</button>';
+    TOPICS.forEach(function(t){ html+='<button class="chip '+(quizTopicFilter[t.key]?"on":"")+'" data-quiztopic="'+t.key+'">'+esc(t.label)+'</button>'; });
+    el.innerHTML=html;
+  },
+  showSetup:function(){
+    this.renderTopicChips();
+    document.getElementById("quizSetup").hidden=false;
+    document.getElementById("quizPlay").hidden=true;
+    document.getElementById("quizResult").hidden=true;
+  },
+  start:function(mode){
+    this.mode=mode; this.idx=0; this.score=0;
+    var topics=activeQuizTopics();
+    if(mode==="pair"){
+      this.qs = sample(PAIRS, Math.min(10, PAIRS.length));
+    } else {
+      var pool=WORDS.filter(function(w){ return topics.indexOf(w.topic)>=0; });
+      if(mode==="cloze"){ pool=pool.filter(function(w){ return new RegExp("\\b"+w.word+"\\b","i").test(w.ex_en); }); }
+      if(pool.length<4){ pool=WORDS.slice(); } // フィルタで少なすぎる時は全体から
+      this.qs = sample(pool, Math.min(10, pool.length));
+    }
+    document.getElementById("quizSetup").hidden=true;
+    document.getElementById("quizResult").hidden=true;
+    document.getElementById("quizPlay").hidden=false;
+    this.renderQ();
+  },
+  renderQ:function(){
+    this.answered=false;
+    var el=document.getElementById("quizPlay");
+    var n=this.qs.length;
+    var head='<div class="qbar"><span>第 '+(this.idx+1)+' / '+n+' 問</span><span>正解 '+this.score+'</span></div>';
+    var body="";
+    if(this.mode==="pair"){
+      var p=this.qs[this.idx];
+      // どちらを読むかをランダムに決定
+      p._said = Math.random()<0.5 ? "a":"b";
+      var saidWord = p._said==="a"? p.a : p.b;
+      p._saidWord=saidWord;
+      body+='<div class="qprompt"><div class="small">どちらの単語を言ったか、よく聞いて選んでください</div></div>';
+      body+='<div class="playrow"><button data-q="play">🔊 もう一度</button><button class="ghost" data-q="slow">🐢 ゆっくり</button></div>';
+      body+='<div class="opts two">'+
+        '<button class="opt" data-pick="a">'+esc(p.a)+'<div class="ipa" style="font-size:13px">'+esc(p.ai)+'</div></button>'+
+        '<button class="opt" data-pick="b">'+esc(p.b)+'<div class="ipa" style="font-size:13px">'+esc(p.bi)+'</div></button>'+
+      '</div>';
+    } else if(this.mode==="meaning"){
+      var w=this.qs[this.idx];
+      var opts=this.buildOptions(w, "meaning");
+      body+='<div class="qprompt"><div class="small">単語を聞いて、意味を選んでください</div></div>';
+      body+='<div class="playrow"><button data-q="play">🔊 もう一度</button><button class="ghost" data-q="slow">🐢 ゆっくり</button></div>';
+      body+='<div class="opts">'+opts.map(function(o){ return '<button class="opt" data-pick="'+o.id+'">'+esc(o.label)+'</button>'; }).join("")+'</div>';
+    } else if(this.mode==="word"){
+      var w2=this.qs[this.idx];
+      var opts2=this.buildOptions(w2, "word");
+      body+='<div class="qprompt"><div class="small">単語を聞いて、英語のつづりを選んでください</div></div>';
+      body+='<div class="playrow"><button data-q="play">🔊 もう一度</button><button class="ghost" data-q="slow">🐢 ゆっくり</button></div>';
+      body+='<div class="opts">'+opts2.map(function(o){ return '<button class="opt" data-pick="'+o.id+'">'+esc(o.label)+'</button>'; }).join("")+'</div>';
+    } else if(this.mode==="cloze"){
+      var w3=this.qs[this.idx];
+      var blanked=w3.ex_en.replace(new RegExp("\\b"+w3.word+"\\b","i"), "______");
+      var opts3=this.buildOptions(w3, "word");
+      body+='<div class="qprompt"><div class="small">例文を聞いて、抜けている単語を選んでください</div></div>';
+      body+='<div class="playrow"><button data-q="play">🔊 例文をもう一度</button><button class="ghost" data-q="slow">🐢 ゆっくり</button></div>';
+      body+='<div class="clozeline">'+esc(blanked)+'</div>';
+      body+='<div class="ja" style="text-align:center;color:var(--sub);font-size:13px;margin-bottom:8px">'+esc(w3.ex_ja)+'</div>';
+      body+='<div class="opts">'+opts3.map(function(o){ return '<button class="opt" data-pick="'+o.id+'">'+esc(o.label)+'</button>'; }).join("")+'</div>';
+    }
+    body+='<div class="feedback" id="qfeedback"></div>';
+    el.innerHTML=head+body;
+    // 出題と同時に1回再生（ユーザーのタブ操作/ボタン操作起点なのでOK）
+    this.playCurrent(false);
+  },
+  buildOptions:function(w, kind){
+    var others=sample(WORDS.filter(function(x){return x.id!==w.id;}), 3);
+    var all=shuffle([w].concat(others));
+    return all.map(function(x){ return {id:x.id, label: kind==="meaning"? x.meaning : x.word, correct:x.id===w.id}; });
+  },
+  playCurrent:function(forceSlow){
+    if(this.mode==="pair"){
+      var p=this.qs[this.idx];
+      queue.play([{text:p._saidWord, rate:rateVal(forceSlow)}]);
+    } else if(this.mode==="cloze"){
+      queue.play([{text:this.qs[this.idx].ex_en, rate:rateVal(forceSlow)}]);
+    } else {
+      queue.play([{text:this.qs[this.idx].word, rate:rateVal(forceSlow)}]);
+    }
+  },
+  answer:function(pick){
+    if(this.answered) return;
+    this.answered=true;
+    var correct, correctKey, vowelKey, fb;
+    var btns=document.querySelectorAll("#quizPlay .opt");
+    if(this.mode==="pair"){
+      var p=this.qs[this.idx];
+      correctKey=p._said; vowelKey = p._said==="a"? p.av : p.bv;
+      correct = (pick===correctKey);
+      btns.forEach(function(b){
+        b.setAttribute("disabled","");
+        if(b.getAttribute("data-pick")===correctKey) b.classList.add("correct");
+        else if(b.getAttribute("data-pick")===pick) b.classList.add("wrong");
+      });
+      var said = p._said==="a"? p.a : p.b;
+      fb=(correct?"⭕️ 正解！":"❌ 残念")+'<small>言ったのは「'+esc(said)+'」 '+esc(p._said==="a"?p.ai:p.bi)+'</small>';
+    } else {
+      var w=this.qs[this.idx];
+      correct = (pick===w.id); vowelKey=w.vowel;
+      btns.forEach(function(b){
+        b.setAttribute("disabled","");
+        var id=b.getAttribute("data-pick");
+        if(id===w.id) b.classList.add("correct");
+        else if(id===pick) b.classList.add("wrong");
+      });
+      fb=(correct?"⭕️ 正解！":"❌ 残念")+'<small>'+esc(w.word)+' '+esc(w.ipa)+' … '+esc(w.meaning)+'</small>';
+    }
+    if(correct) this.score++;
+    Store.recordQuiz(vowelKey, correct);
+    var fbel=document.getElementById("qfeedback");
+    fbel.innerHTML=fb+'<button class="next" data-q="next">'+(this.idx+1>=this.qs.length?"結果を見る":"次の問題 →")+'</button>';
+  },
+  next:function(){
+    this.idx++;
+    if(this.idx>=this.qs.length){ this.showResult(); }
+    else { this.renderQ(); }
+  },
+  showResult:function(){
+    document.getElementById("quizPlay").hidden=true;
+    var el=document.getElementById("quizResult"); el.hidden=false;
+    var pct=Math.round(this.score/this.qs.length*100);
+    var msg = pct>=80? "すばらしい！この調子です。" : pct>=50? "いい調子。繰り返して耳を慣らしましょう。" : "大丈夫。まず「学ぶ」で何度も聞いてみましょう。";
+    el.innerHTML='<div class="result"><div class="small" style="color:var(--sub)">今回のスコア</div>'+
+      '<div class="score">'+this.score+' / '+this.qs.length+'</div>'+
+      '<div>'+esc(msg)+'</div></div>'+
+      '<button class="next" data-q="again">もう一度クイズを選ぶ</button>';
+  }
+};
+
+/* =========================================================
+   App.Controller  ―― タブ / 設定 / イベント委譲
+   ========================================================= */
+var Controller = {
+  init:function(){
+    Store.load();
+    this.restoreSettings();
+    Speech.init();
+    this.bind();
+    this.switchTab("learn");
+    if(!Speech.supported){ this.showUnlock(false); }
+    else { this.showUnlock(true); }
+  },
+  restoreSettings:function(){
+    var s=Store.settings();
+    setSeg("accentSeg","accent",s.accent);
+    setSeg("rateSeg","rate",s.rate);
+    setSeg("repeatSeg","repeat",String(s.repeat));
+    setSeg("intervalSeg","interval",s.interval||"same");
+    document.getElementById("kanaToggle").checked=!!s.kana;
+  },
+  showUnlock:function(show){ var el=document.getElementById("unlock"); if(show) el.classList.add("show"); else el.classList.remove("show"); },
+  hideUnlock:function(){ document.getElementById("unlock").classList.remove("show"); },
+  showVoiceWarn:function(msg){ var el=document.getElementById("voicewarn"); el.textContent=msg; el.classList.add("show"); },
+  hideVoiceWarn:function(){ document.getElementById("voicewarn").classList.remove("show"); },
+  checkVoice:function(){
+    if(!Speech.supported) return;
+    if(Speech.voices.length && !Speech.voice){
+      this.showVoiceWarn("この端末に英語の音声が見つかりませんでした。設定の音声を確認するか、別ブラウザをお試しください。意味・発音記号は使えます。");
+    } else { this.hideVoiceWarn(); }
+  },
+  switchTab:function(tab){
+    ["learn","quiz","progress"].forEach(function(t){
+      document.getElementById("view-"+t).hidden = (t!==tab);
+    });
+    var btns=document.querySelectorAll("#tabs button");
+    btns.forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-tab")===tab); });
+    AutoPlay.stop(); queue.stop();
+    if(tab==="learn") View.renderLearn();
+    if(tab==="quiz") Quiz.showSetup();
+    if(tab==="progress") View.renderProgress();
+    window.scrollTo(0,0);
+  },
+  bind:function(){
+    var self=this;
+
+    // タブ
+    document.getElementById("tabs").addEventListener("click", function(e){
+      var b=e.target.closest("button[data-tab]"); if(!b) return;
+      Speech.unlock(); self.switchTab(b.getAttribute("data-tab"));
+    });
+
+    // ヘッダー設定（セグメント）
+    bindSeg("accentSeg","accent", function(v){ Store.setSetting("accent",v); Speech.pick(); });
+    bindSeg("rateSeg","rate", function(v){ Store.setSetting("rate",v); });
+    bindSeg("repeatSeg","repeat", function(v){ Store.setSetting("repeat",parseInt(v,10)); AutoPlay.stop(); if(!document.getElementById("view-learn").hidden) View.renderLearn(); });
+    document.getElementById("kanaToggle").addEventListener("change", function(e){
+      Store.setSetting("kana", e.target.checked); AutoPlay.stop(); if(!document.getElementById("view-learn").hidden) View.renderLearn();
+    });
+
+    // アンロック
+    document.getElementById("unlockBtn").addEventListener("click", function(){ Speech.unlock(); });
+
+    // 学ぶ：トピックフィルタ ＋ カード再生（イベント委譲）
+    document.getElementById("view-learn").addEventListener("click", function(e){
+      // 自動再生ボタン
+      var ab=e.target.closest("#autoBtn");
+      if(ab){ Speech.unlock(); AutoPlay.toggle(); return; }
+      // 再生間隔の切替
+      var iv=e.target.closest("[data-interval]");
+      if(iv){ Speech.unlock(); var ivv=iv.getAttribute("data-interval"); Store.setSetting("interval",ivv); setSeg("intervalSeg","interval",ivv); return; }
+      // トピックフィルタ
+      var f=e.target.closest("[data-topicfilter]");
+      if(f){ Speech.unlock(); AutoPlay.stop(); var k=f.getAttribute("data-topicfilter");
+        if(k==="__all"){ learnTopicFilter={}; } else { learnTopicFilter[k]=!learnTopicFilter[k]; }
+        View.renderLearn(); return;
+      }
+      var b=e.target.closest("button[data-act]"); if(!b) return;
+      Speech.unlock(); AutoPlay.stop();
+      var act=b.getAttribute("data-act"), id=b.getAttribute("data-id"), w=byId(id);
+      if(!w) return;
+      if(act==="auto-here"){ AutoPlay.start(id); return; }
+      if(act==="stop"){ queue.stop(); return; }
+      var bumped=false;
+      if(act==="word"){ queue.play(itemsWord(w,false)); bumped=true; }
+      else if(act==="slow"){ queue.play(itemsWord(w,true)); bumped=true; }
+      else if(act==="repeat"){ queue.play(itemsRepeat(w)); bumped=true; }
+      else if(act==="sentence"){ queue.play(itemsSentence(w,false)); bumped=true; }
+      else if(act==="combo"){ queue.play(itemsCombo(w)); bumped=true; }
+      if(bumped){ Store.bumpHeard(id); var hb=document.getElementById("heard-"+id); if(hb) hb.textContent=Store.heardOf(id); }
+    });
+
+    // クイズ
+    document.getElementById("view-quiz").addEventListener("click", function(e){
+      Speech.unlock();
+      var tf=e.target.closest("[data-quiztopic]");
+      if(tf){ var k=tf.getAttribute("data-quiztopic");
+        if(k==="__all"){ quizTopicFilter={}; } else { quizTopicFilter[k]=!quizTopicFilter[k]; }
+        Quiz.renderTopicChips(); return;
+      }
+      var mb=e.target.closest("[data-mode]"); if(mb){ Quiz.start(mb.getAttribute("data-mode")); return; }
+      var q=e.target.closest("[data-q]");
+      if(q){ var a=q.getAttribute("data-q");
+        if(a==="play") Quiz.playCurrent(false);
+        else if(a==="slow") Quiz.playCurrent(true);
+        else if(a==="next") Quiz.next();
+        else if(a==="again") Quiz.showSetup();
+        return;
+      }
+      var opt=e.target.closest(".opt[data-pick]"); if(opt && !opt.hasAttribute("disabled")){ Quiz.answer(opt.getAttribute("data-pick")); }
+    });
+
+    // 進捗：リセット
+    document.getElementById("view-progress").addEventListener("click", function(e){
+      var b=e.target.closest("[data-act='reset']"); if(!b) return;
+      if(confirm("学習の進捗（聞いた回数・クイズ成績）をすべて消去します。よろしいですか？")){
+        Store.reset(); View.renderProgress();
+      }
+    });
+
+    // 画面復帰/離脱で再生を止める
+    document.addEventListener("visibilitychange", function(){
+      if(document.hidden){ AutoPlay.stop(); queue.stop(); }
+    });
+  }
+};
+
+// セグメントUIヘルパ
+function setSeg(segId, attr, value){
+  var seg=document.getElementById(segId);
+  seg.querySelectorAll("button").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-"+attr)===value); });
+}
+function bindSeg(segId, attr, cb){
+  var seg=document.getElementById(segId);
+  seg.addEventListener("click", function(e){
+    var b=e.target.closest("button[data-"+attr+"]"); if(!b) return;
+    Speech.unlock();
+    var v=b.getAttribute("data-"+attr);
+    setSeg(segId, attr, v);
+    cb(v);
+  });
+}
+
+// 起動
+if(document.readyState==="loading"){ document.addEventListener("DOMContentLoaded", function(){ Controller.init(); }); }
+else { Controller.init(); }
+
+})();
+</script>
+</body>
+</html>
